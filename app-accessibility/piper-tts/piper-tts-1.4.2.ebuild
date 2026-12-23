@@ -64,7 +64,17 @@ BDEPEND="
 # (Portage builds have no network in the sandbox). The patch finds
 # the data directory at configure time (plain /usr/share/espeak-ng-data
 # first, then the versioned espeak-ng-data-* glob some distros use).
-PATCHES=( "${FILESDIR}/piper-tts-system-espeak-ng.patch" )
+# The second patch adapts espeakbridge.c to released espeak-ng:
+# espeak_TextToPhonemesWithTerminator() exists only in espeak-ng git
+# snapshots (piper pins one for its bundled build); ::gentoo's 1.52.0
+# neither declares nor exports it. The bridge calls
+# espeak_TextToPhonemes() instead and recovers the clause terminator
+# from the text the call consumed -- same clause splitting, verified
+# against upstream's own wheel build.
+PATCHES=(
+	"${FILESDIR}/piper-tts-system-espeak-ng.patch"
+	"${FILESDIR}/piper-tts-espeak-152-terminator.patch"
+)
 
 S="${WORKDIR}/piper1-gpl-${PV}"
 

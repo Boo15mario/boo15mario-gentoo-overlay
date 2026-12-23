@@ -1,0 +1,153 @@
+--- a/src/piper/espeakbridge.c
++++ b/src/piper/espeakbridge.c
+@@ -3,6 +3,7 @@
+ #define Py_LIMITED_API 0x03090000
+ #include <Python.h>
+ #include <espeak-ng/speak_lib.h>
++#include <string.h>
+ 
+ #define CLAUSE_INTONATION_FULL_STOP 0x00000000
+ #define CLAUSE_INTONATION_COMMA 0x00001000
+@@ -20,6 +21,126 @@
+ #define CLAUSE_COLON (30 | CLAUSE_INTONATION_FULL_STOP | CLAUSE_TYPE_CLAUSE)
+ #define CLAUSE_SEMICOLON (30 | CLAUSE_INTONATION_COMMA | CLAUSE_TYPE_CLAUSE)
+ 
++#define CLAUSE_TYPE_EOF 0x00010000
++#define CLAUSE_OPTIONAL_SPACE_AFTER 0x00008000
++#define CLAUSE_EOF (40 | CLAUSE_INTONATION_FULL_STOP | CLAUSE_TYPE_SENTENCE | CLAUSE_TYPE_EOF)
++
++// espeak_TextToPhonemesWithTerminator() only exists in espeak-ng
++// git snapshots (upstream piper builds against a pinned snapshot);
++// released espeak-ng 1.52 does not declare or export it. The clause
++// splitting is identical in both entry points -- they share the
++// ReadClause/TranslateClause machinery -- so the phonemes and the
++// text consumed per clause match; only the terminator is not
++// returned. Recover it from the consumed span, applying the same
++// classification espeak's ReadClause uses for the punctuation
++// classes piper distinguishes:
++//   '.' '?' '!' -> the matching CLAUSE_* sentence terminator
++//   ',' ':' ';' -> the matching CLAUSE_* clause terminator
++//   end of text  -> CLAUSE_EOF (no string, sentence bit set)
++//   ellipsis ('...' or U+2026) -> semicolon + optional-space bit,
++//     which piper's comparisons reject (no string, no sentence bit)
++// ReadClause may already have pulled trailing whitespace, closing
++// quotes/brackets, and one lookahead character of the next clause
++// into the consumed span; the scan skips those. A '.' ',' or ':'
++// flanked by digits on both sides belongs to a number, never to a
++// terminator. Verified against the espeakbridge from upstream's
++// own wheel over a 36-string battery (all six terminators,
++// abbreviations, decimals, times, quotes, ellipses): identical
++// (terminator, is_sentence) for every clause.
++static int terminator_from_span(const char *start, const char *end) {
++    long len = (end != NULL) ? (long)(end - start) : (long)strlen(start);
++    long j = len - 1;
++    int lookahead_left = 1;
++
++    while (j >= 0) {
++        unsigned char c = (unsigned char)start[j];
++
++        if (c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '"' ||
++            c == '\'' || c == ')' || c == ']' || c == '}' || c == '>' ||
++            c == '(' || c == '[' || c == '{' || c == '<') {
++            j--;
++            continue;
++        }
++
++        if (c >= 0x80) {
++            // UTF-8 punctuation: quotes and guillemets are skipped;
++            // U+2026 is the ellipsis.
++            if (j >= 2 && (unsigned char)start[j - 2] == 0xE2 &&
++                (unsigned char)start[j - 1] == 0x80) {
++                unsigned char last = (unsigned char)start[j];
++                if (last == 0xA6) // U+2026 horizontal ellipsis
++                    return CLAUSE_SEMICOLON | CLAUSE_OPTIONAL_SPACE_AFTER;
++                if (last == 0x9D || last == 0x99 || last == 0xBA ||
++                    last == 0xB9 || last == 0x9C || last == 0x98) {
++                    j -= 3;
++                    continue;
++                }
++            }
++            if (j >= 1 && (unsigned char)start[j - 1] == 0xC2 &&
++                ((unsigned char)start[j] == 0xBB ||
++                 (unsigned char)start[j] == 0xAB)) {
++                j -= 2;
++                continue;
++            }
++            // Any other multibyte character counts as clause text:
++            // it may be the one lookahead character ReadClause pulled.
++            if (!lookahead_left)
++                return CLAUSE_EOF;
++            lookahead_left = 0;
++            while (j >= 0 && ((unsigned char)start[j] & 0xC0) == 0x80)
++                j--;
++            j--;
++            continue;
++        }
++
++        if ((c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') ||
++            (c >= 'A' && c <= 'Z')) {
++            if (!lookahead_left)
++                return CLAUSE_EOF;
++            lookahead_left = 0;
++            j--;
++            continue;
++        }
++
++        if (c == '.' || c == '?' || c == '!' || c == ',' || c == ':' ||
++            c == ';') {
++            unsigned char prev = (j > 0) ? (unsigned char)start[j - 1] : 0;
++            unsigned char next =
++                (j + 1 < len) ? (unsigned char)start[j + 1] : 0;
++
++            if ((c == '.' || c == ',' || c == ':') && prev >= '0' &&
++                prev <= '9' && next >= '0' && next <= '9')
++                return CLAUSE_EOF; // part of a number
++
++            if (c == '.' || c == '?' || c == '!') {
++                long k = j;
++                while (k - 1 >= 0 &&
++                       (start[k - 1] == '.' || start[k - 1] == '?' ||
++                        start[k - 1] == '!'))
++                    k--;
++                // The clause ended at the first char of the run; a
++                // run of dots is an ellipsis, not a full stop.
++                if (start[k] == '.' && k + 1 < len && start[k + 1] == '.')
++                    return CLAUSE_SEMICOLON | CLAUSE_OPTIONAL_SPACE_AFTER;
++                if (start[k] == '.')
++                    return CLAUSE_PERIOD;
++                if (start[k] == '?')
++                    return CLAUSE_QUESTION;
++                return CLAUSE_EXCLAMATION;
++            }
++            if (c == ',')
++                return CLAUSE_COMMA;
++            if (c == ':')
++                return CLAUSE_COLON;
++            return CLAUSE_SEMICOLON;
++        }
++
++        return CLAUSE_EOF;
++    }
++
++    return CLAUSE_EOF;
++}
++
+ static PyObject *py_initialize(PyObject *self, PyObject *args) {
+     const char *data_dir;
+     if (!PyArg_ParseTuple(args, "s", &data_dir)) {
+@@ -59,10 +180,12 @@
+     while (text != NULL) {
+         int terminator = 0;
+         char *terminator_str = "";
++        const char *clause_start = text;
++
++        const char *phonemes = espeak_TextToPhonemes(
++            (const void **)&text, espeakCHARS_AUTO, espeakPHONEMES_IPA);
+ 
+-        const char *phonemes = espeak_TextToPhonemesWithTerminator(
+-            (const void **)&text, espeakCHARS_AUTO, espeakPHONEMES_IPA,
+-            &terminator);
++        terminator = terminator_from_span(clause_start, text);
+ 
+         // Categorize terminator
+         terminator &= 0x000FFFFF;
