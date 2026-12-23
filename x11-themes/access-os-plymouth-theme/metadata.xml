@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>alek@boo15mario.com</email>
+		<name>Boo15mario</name>
+	</maintainer>
+	<longdescription>
+		The Access OS boot theme for Plymouth: black background, the
+		Access OS ring and logo, and the standard 30px progress bar
+		at the bottom of the screen with percent-complete text under
+		it, applied for boot, shutdown, and reboot. Uses the
+		two-step module; missing neutral assets are merged in from
+		the stock spinner theme at install time.
+	</longdescription>
+</pkgmetadata>

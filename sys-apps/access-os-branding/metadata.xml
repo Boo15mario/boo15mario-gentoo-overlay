@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>alek@boo15mario.com</email>
+		<name>Boo15mario</name>
+	</maintainer>
+	<longdescription>
+		Access OS — Based on Gentoo. The edition's branding package:
+		the five Access OS wallpapers (GNOME backgrounds plus the
+		Plasma AccessOSdefault package and the default.png symlink
+		chain), the Access OS logos, the legal notice, and the
+		edition identity files (os-release, issue, motd), which are
+		staged under /usr/share/access-os-branding/identity/ because
+		sys-apps/baselayout owns the live paths on Gentoo.
+	</longdescription>
+</pkgmetadata>

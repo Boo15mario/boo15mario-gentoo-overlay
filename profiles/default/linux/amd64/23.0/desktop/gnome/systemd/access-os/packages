@@ -1,0 +1,34 @@
+# Access OS desktop stack. In a profile, atoms prefixed with * join
+# the system set (@system): selecting this profile makes the whole
+# edition part of what Portage treats as always-installed, so
+# `emerge --update --deep @world` installs and maintains it and
+# --depclean never removes it. The same list is available as the
+# @access-os set (see sets/access-os in this overlay) for systems
+# that run a stock profile instead.
+
+# Desktop core
+*gnome-base/gnome
+*gnome-base/gdm
+*net-misc/networkmanager
+*sys-boot/plymouth
+
+# Accessibility stack
+*app-accessibility/orca
+*app-accessibility/brltty
+*app-accessibility/espeakup
+*app-accessibility/speech-dispatcher
+*media-video/pipewire
+*media-video/wireplumber
+
+# Access OS packages (from this overlay)
+*sys-apps/access-os-branding
+*x11-themes/access-os-plymouth-theme
+*app-accessibility/piper-tts
+*app-accessibility/piper-voice-en-us
+*app-misc/access-os-arcade-config
+*app-misc/muse-cli
+*dev-util/blindpilot
+*dev-util/codex-cli
+
+# Administration
+*app-admin/sudo

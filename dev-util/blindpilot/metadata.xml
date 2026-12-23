@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>alek@boo15mario.com</email>
+		<name>Boo15mario</name>
+	</maintainer>
+	<longdescription>
+		BlindPilot is a screen-reader-first desktop application for
+		driving AI coding-agent CLIs (Claude Code, Codex, FreeBuff,
+		opencode, Hermes, and others) from real, native windows
+		instead of a terminal: its responses view is a navigable
+		list of rows, built with wxPython native widgets so Orca
+		reads it cleanly. This package installs upstream's official
+		Linux build -- a PyInstaller bundle carrying its own Python
+		and wxWidgets -- into the private directory
+		/usr/lib/blindpilot, with /usr/bin/blindpilot as the
+		launcher. The bundle route is used because upstream
+		supports Linux only as this frozen build.
+	</longdescription>
+</pkgmetadata>

@@ -1,0 +1,12 @@
+# Access OS edition defaults, layered on top of Gentoo's
+# default/linux/amd64/23.0/desktop/gnome/systemd profile (see ./parent).
+
+# Accessibility support across the desktop stack.
+USE="accessibility"
+
+# The edition targets Python 3.14, the same cadence as the other
+# Access OS editions (the bundled cffi/onnxruntime wheels in this
+# overlay are cp314 builds). python3_13 stays enabled so packages
+# that have not caught up yet keep working.
+PYTHON_TARGETS="python3_13 python3_14"
+PYTHON_SINGLE_TARGET="python3_14"

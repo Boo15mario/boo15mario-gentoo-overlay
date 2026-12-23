@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>alek@boo15mario.com</email>
+		<name>Boo15mario</name>
+	</maintainer>
+	<longdescription>
+		muse-cli is a community-built command-line client for a
+		personal muse.ai AI agent: chat from the terminal, automate
+		it with scripts, and manage side chats, feed, goals, ideas,
+		and sessions without opening a browser. It is an unofficial
+		client (by Nik, on GitHub as nikships/muse-cli) and is not
+		a Meta product. This package bundles muse-cli and its
+		Python dependency closure (curl-cffi, noiseprotocol,
+		protobuf, cryptography, cffi, pycparser, certifi) from the
+		upstream PyPI wheels into the private directory
+		/usr/lib/muse-cli, with /usr/bin/muse-cli as the launcher.
+		The optional voice-call extra is not included. Without Bun
+		installed, muse-cli opens its plain line-by-line chat, the
+		mode Access OS targets (it works well with screen readers).
+	</longdescription>
+</pkgmetadata>

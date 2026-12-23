@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>alek@boo15mario.com</email>
+		<name>Boo15mario</name>
+	</maintainer>
+	<longdescription>
+		The en_US Ryan (high quality, 22,050 Hz, single speaker)
+		neural voice model for Piper, a fast and local neural
+		text-to-speech engine. The model pair is installed to
+		/usr/share/piper/voices/, where the piper-tts package's
+		speech-dispatcher wiring expects it; without a voice the
+		Piper wiring stays inert and Orca falls back to espeak-ng.
+	</longdescription>
+</pkgmetadata>

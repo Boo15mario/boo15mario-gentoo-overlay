@@ -1,0 +1,36 @@
+# The Access OS desktop stack as a Portage set (@access-os).
+# Mirrors the system-set list in the Access OS profile
+# (profiles/default/linux/amd64/23.0/desktop/gnome/systemd/access-os/packages),
+# plus the kernel and bootloader the installer manages, so the set
+# is also usable on a stock Gentoo profile.
+
+# Kernel and bootloader
+sys-kernel/gentoo-kernel-bin
+sys-boot/grub
+
+# Desktop core
+gnome-base/gnome
+gnome-base/gdm
+net-misc/networkmanager
+sys-boot/plymouth
+
+# Accessibility stack
+app-accessibility/orca
+app-accessibility/brltty
+app-accessibility/espeakup
+app-accessibility/speech-dispatcher
+media-video/pipewire
+media-video/wireplumber
+
+# Access OS packages (from this overlay)
+sys-apps/access-os-branding
+x11-themes/access-os-plymouth-theme
+app-accessibility/piper-tts
+app-accessibility/piper-voice-en-us
+app-misc/access-os-arcade-config
+app-misc/muse-cli
+dev-util/blindpilot
+dev-util/codex-cli
+
+# Administration
+app-admin/sudo

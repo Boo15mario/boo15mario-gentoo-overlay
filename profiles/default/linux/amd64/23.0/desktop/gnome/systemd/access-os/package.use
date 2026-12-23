@@ -1,0 +1,5 @@
+# Access OS profile package.use
+
+# PipeWire as the sound server (PulseAudio-compatible daemon),
+# with WirePlumber as the session manager.
+media-video/pipewire sound-server

@@ -1,0 +1,10 @@
+# The Access OS overlay's own packages are keyworded ~amd64
+# (tested on the edition's VM installs, not yet marked stable).
+sys-apps/access-os-branding ~amd64
+x11-themes/access-os-plymouth-theme ~amd64
+app-accessibility/piper-tts ~amd64
+app-accessibility/piper-voice-en-us ~amd64
+app-misc/access-os-arcade-config ~amd64
+app-misc/muse-cli ~amd64
+dev-util/blindpilot ~amd64
+dev-util/codex-cli ~amd64

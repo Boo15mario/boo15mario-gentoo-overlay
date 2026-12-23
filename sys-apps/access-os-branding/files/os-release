@@ -1,0 +1,9 @@
+NAME="Access OS"
+PRETTY_NAME="Access OS — Based on Gentoo"
+ID=accessos
+ID_LIKE="gentoo"
+VERSION="Gentoo"
+VERSION_ID="gentoo"
+HOME_URL="https://boo15mario.com/"
+SUPPORT_URL="https://boo15mario.com/"
+BUG_REPORT_URL="https://boo15mario.com/"

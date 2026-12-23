@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>alek@boo15mario.com</email>
+		<name>Boo15mario</name>
+	</maintainer>
+	<longdescription>
+		Codex CLI is a coding agent from OpenAI that runs locally:
+		it can read, change, and run code in a directory you choose,
+		working with your existing tools and sign-in. This package
+		bundles the upstream npm distribution for linux-x64 -- the
+		@openai/codex Node launcher plus the @openai/codex-linux-x64
+		native binary package -- into the private directory
+		/usr/lib/codex-cli, with /usr/bin/codex as the launcher. No
+		network is used at install time. Sign in before use with
+		`codex login`.
+	</longdescription>
+</pkgmetadata>

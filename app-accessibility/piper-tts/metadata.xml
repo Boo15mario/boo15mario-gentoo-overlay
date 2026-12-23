@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>alek@boo15mario.com</email>
+		<name>Boo15mario</name>
+	</maintainer>
+	<longdescription>
+		Piper is a fast and local neural text-to-speech engine (the
+		piper1-gpl continuation of rhasspy/piper, by the Open Home
+		Foundation). It phonemizes with espeak-ng and synthesizes
+		with ONNX Runtime, entirely offline. This package builds
+		upstream 1.4.2 for Python 3.14 and provides /usr/bin/piper.
+		It builds against the system espeak-ng (a patch replaces
+		upstream's network-fetching CMake ExternalProject), and
+		vendors the upstream onnxruntime PyPI wheel because
+		::gentoo ships no onnxruntime package. Voice models are
+		separate: Access OS ships the en_US Ryan (high) voice in
+		the piper-voice-en-us package.
+	</longdescription>
+</pkgmetadata>

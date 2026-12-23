@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>alek@boo15mario.com</email>
+		<name>Boo15mario</name>
+	</maintainer>
+	<longdescription>
+		The EmulationStation-DE (ES-DE) configuration templates for
+		the Access OS Arcade profile, installed inert under
+		/usr/share/access-os/arcade/: an XDG autostart entry, seeded
+		ES-DE settings, and custom system definitions. The files do
+		nothing in this location; the installer copies them into
+		place only when the Arcade profile is chosen.
+	</longdescription>
+</pkgmetadata>
