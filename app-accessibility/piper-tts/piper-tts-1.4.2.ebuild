@@ -28,15 +28,15 @@ REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 DEPEND="
 	${PYTHON_DEPS}
 	app-accessibility/espeak-ng
-	dev-python/numpy[${PYTHON_SINGLE_USEDEP}]
-	dev-python/sympy[${PYTHON_SINGLE_USEDEP}]
-	dev-python/protobuf[${PYTHON_SINGLE_USEDEP}]
-	dev-python/flatbuffers[${PYTHON_SINGLE_USEDEP}]
-	dev-python/coloredlogs[${PYTHON_SINGLE_USEDEP}]
+	dev-python/numpy[${PYTHON_USEDEP}]
+	dev-python/sympy[${PYTHON_USEDEP}]
+	dev-python/protobuf[${PYTHON_USEDEP}]
+	dev-python/flatbuffers[${PYTHON_USEDEP}]
+	dev-python/coloredlogs[${PYTHON_USEDEP}]
 "
 RDEPEND="
 	${DEPEND}
-	dev-python/pathvalidate[${PYTHON_SINGLE_USEDEP}]
+	dev-python/pathvalidate[${PYTHON_USEDEP}]
 "
 BDEPEND="
 	${PYTHON_DEPS}
