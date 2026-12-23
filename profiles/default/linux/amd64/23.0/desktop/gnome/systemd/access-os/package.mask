@@ -1,0 +1,8 @@
+# Access OS profile package.mask
+
+# The stage3/binhost mesa generation (26.2) pins libclc-22 via
+# dev-util/mesa_clc, while the tree's libclc-23 gets pulled in as a
+# routine update and slot-conflicts (nothing actually requires 23).
+# Keep the libclc generation the installed mesa stack is built
+# against; revisit when mesa_clc moves to the 23 generation.
+>=llvm-runtimes/libclc-23

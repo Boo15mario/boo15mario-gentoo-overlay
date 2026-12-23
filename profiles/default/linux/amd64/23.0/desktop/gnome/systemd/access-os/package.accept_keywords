@@ -8,3 +8,6 @@ app-misc/access-os-arcade-config ~amd64
 app-misc/muse-cli ~amd64
 dev-util/blindpilot ~amd64
 dev-util/codex-cli ~amd64
+
+# piper-tts dependency that ::gentoo ships testing-only.
+dev-python/pathvalidate ~amd64
