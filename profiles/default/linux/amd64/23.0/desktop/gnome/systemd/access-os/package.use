@@ -8,3 +8,10 @@ media-video/pipewire sound-server
 # net-libs/ngtcp2[gnutls]; without this, two different ngtcp2
 # builds get pulled into the graph and slot-conflict.
 net-libs/ngtcp2 gnutls
+
+# Orca's braille support (gnome-base/gnome[accessibility] ->
+# orca[braille,python_single_target_python3_14]) requires brltty
+# built with its Python bindings for the edition's Python.
+# Portage's own suggested change in the install proof; the
+# binhost's brltty is built without them.
+app-accessibility/brltty python python_targets_python3_14
