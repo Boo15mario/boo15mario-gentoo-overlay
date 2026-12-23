@@ -43,14 +43,20 @@ RDEPEND="
 		dev-python/pathvalidate[${PYTHON_USEDEP}]
 	')
 "
+# pyproject.toml's build-system requires classic scikit-build
+# (the skbuild module); scikit-build-core is a different backend
+# and does not provide it. Same fix as the RPM's
+# BuildRequires: python-scikit-build.
 BDEPEND="
 	${PYTHON_DEPS}
 	dev-build/cmake
 	dev-build/ninja
 	dev-python/pip
-	dev-python/scikit-build-core
 	dev-python/wheel
 	virtual/pkgconfig
+	$(python_gen_cond_dep '
+		dev-python/scikit-build[${PYTHON_USEDEP}]
+	')
 "
 
 # Use the system espeak-ng instead of upstream's CMake
