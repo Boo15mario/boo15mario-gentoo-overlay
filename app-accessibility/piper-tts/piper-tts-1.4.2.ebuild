@@ -28,15 +28,20 @@ REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 DEPEND="
 	${PYTHON_DEPS}
 	app-accessibility/espeak-ng
-	dev-python/numpy[${PYTHON_USEDEP}]
-	dev-python/sympy[${PYTHON_USEDEP}]
-	dev-python/protobuf[${PYTHON_USEDEP}]
-	dev-python/flatbuffers[${PYTHON_USEDEP}]
-	dev-python/coloredlogs[${PYTHON_USEDEP}]
 "
+# The Python library dependencies are multi-impl (distutils-r1)
+# packages: from a python-single-r1 ebuild they must be pulled in
+# through python_gen_cond_dep with PYTHON_USEDEP inside it.
 RDEPEND="
 	${DEPEND}
-	dev-python/pathvalidate[${PYTHON_USEDEP}]
+	$(python_gen_cond_dep '
+		dev-python/numpy[${PYTHON_USEDEP}]
+		dev-python/sympy[${PYTHON_USEDEP}]
+		dev-python/protobuf[${PYTHON_USEDEP}]
+		dev-python/flatbuffers[${PYTHON_USEDEP}]
+		dev-python/coloredlogs[${PYTHON_USEDEP}]
+		dev-python/pathvalidate[${PYTHON_USEDEP}]
+	')
 "
 BDEPEND="
 	${PYTHON_DEPS}
